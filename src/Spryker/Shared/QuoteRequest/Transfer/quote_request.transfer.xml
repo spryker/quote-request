@@ -132,6 +132,7 @@
     <transfer name="Customer">
         <property name="companyUserTransfer" type="CompanyUser"/>
         <property name="customerReference" type="string"/>
+        <property name="idCustomer" type="int"/>
     </transfer>
 
     <transfer name="Company">

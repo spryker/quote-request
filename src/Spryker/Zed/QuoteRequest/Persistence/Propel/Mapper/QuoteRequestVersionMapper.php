@@ -163,15 +163,33 @@ class QuoteRequestVersionMapper
      */
     protected function filterDisallowedQuoteData(QuoteTransfer $quoteTransfer): array
     {
-        $data = [];
         $quoteData = $quoteTransfer->modifiedToArray(true, true);
 
-        foreach ($this->quoteRequestConfig->getQuoteFieldsAllowedForSaving() as $dataKey) {
-            if (isset($quoteData[$dataKey])) {
-                $data[$dataKey] = $quoteData[$dataKey];
+        return $this->extractAllowedFields($quoteData, $this->quoteRequestConfig->getQuoteFieldsAllowedForSaving());
+    }
+
+    /**
+     * @param array<string, mixed> $quoteData
+     * @param array<int|string, string|array<int|string, mixed>> $keys
+     *
+     * @return array<string, mixed>
+     */
+    protected function extractAllowedFields(array $quoteData, array $keys): array
+    {
+        $result = [];
+
+        foreach ($keys as $key => $dataKey) {
+            if (is_array($dataKey) && is_string($key) && isset($quoteData[$key])) {
+                $result[$key] = $this->extractAllowedFields($quoteData[$key], $dataKey);
+
+                continue;
+            }
+
+            if (is_string($dataKey) && isset($quoteData[$dataKey])) {
+                $result[$dataKey] = $quoteData[$dataKey];
             }
         }
 
-        return $data;
+        return $result;
     }
 }

@@ -183,6 +183,14 @@ class QuoteRequestBusinessTester extends Actor
             ->build();
     }
 
+    public function createQuoteWithFullCustomerData(CustomerTransfer $customerTransfer): QuoteTransfer
+    {
+        return (new QuoteBuilder())
+            ->withItem([ItemTransfer::SKU => (new ProductConcreteBuilder())->build()->getSku(), ItemTransfer::UNIT_PRICE => 1, ItemTransfer::QUANTITY => 1])
+            ->build()
+            ->setCustomer($customerTransfer);
+    }
+
     /**
      * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
      * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
