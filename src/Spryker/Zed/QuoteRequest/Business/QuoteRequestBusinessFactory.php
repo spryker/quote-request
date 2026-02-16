@@ -242,7 +242,7 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
     }
 
     /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Validator\QuoteValidatorInterface;
+     * @return \Spryker\Zed\QuoteRequest\Business\Validator\QuoteValidatorInterface
      */
     public function createQuoteValidator(): QuoteValidatorInterface
     {
