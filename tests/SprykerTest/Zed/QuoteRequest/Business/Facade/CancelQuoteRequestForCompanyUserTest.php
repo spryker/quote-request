@@ -42,9 +42,6 @@ class CancelQuoteRequestForCompanyUserTest extends Unit
      */
     protected QuoteTransfer $quoteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -55,9 +52,6 @@ class CancelQuoteRequestForCompanyUserTest extends Unit
         $this->quoteTransfer = $this->tester->createQuoteWithCustomer($customerTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testCancelQuoteRequestForCompanyUserChangesQuoteRequestStatusToCanceled(): void
     {
         // Arrange
@@ -76,9 +70,6 @@ class CancelQuoteRequestForCompanyUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCancelQuoteRequestForCompanyUserThrowsErrorMessageQuoteRequestNotFound(): void
     {
         // Arrange
@@ -99,9 +90,6 @@ class CancelQuoteRequestForCompanyUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCancelQuoteRequestForCompanyUserThrowsErrorMessageWhenQuoteRequestStatusIsClosed(): void
     {
         // Arrange

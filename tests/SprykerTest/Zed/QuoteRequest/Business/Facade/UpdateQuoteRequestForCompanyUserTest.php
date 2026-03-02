@@ -44,9 +44,6 @@ class UpdateQuoteRequestForCompanyUserTest extends Unit
      */
     protected QuoteTransfer $quoteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -57,9 +54,6 @@ class UpdateQuoteRequestForCompanyUserTest extends Unit
         $this->quoteTransfer = $this->tester->createQuoteWithCustomer($customerTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestForCompanyUserUpdatesQuoteRequest(): void
     {
         // Arrange
@@ -90,9 +84,6 @@ class UpdateQuoteRequestForCompanyUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestForCompanyUserThrowsExceptionWithEmptyQuoteRequestReference(): void
     {
         // Arrange
@@ -105,9 +96,6 @@ class UpdateQuoteRequestForCompanyUserTest extends Unit
         $this->tester->getFacade()->updateQuoteRequestForCompanyUser($quoteRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestForCompanyUserThrowsExceptionWithEmptyCompanyUser(): void
     {
         // Arrange
@@ -121,9 +109,6 @@ class UpdateQuoteRequestForCompanyUserTest extends Unit
         $this->tester->getFacade()->updateQuoteRequestForCompanyUser($quoteRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestForCompanyUserThrowsExceptionWithEmptyIdCompanyUser(): void
     {
         // Arrange
@@ -137,9 +122,6 @@ class UpdateQuoteRequestForCompanyUserTest extends Unit
         $this->tester->getFacade()->updateQuoteRequestForCompanyUser($quoteRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestForCompanyUserThrowsErrorMessageQuoteRequestNotFound(): void
     {
         // Arrange
@@ -157,9 +139,6 @@ class UpdateQuoteRequestForCompanyUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestForCompanyUserThrowsErrorMessageQuoteRequestStatusNotEditable(): void
     {
         // Arrange

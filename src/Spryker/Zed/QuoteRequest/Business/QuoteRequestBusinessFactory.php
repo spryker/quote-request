@@ -48,9 +48,6 @@ use Spryker\Zed\QuoteRequest\QuoteRequestDependencyProvider;
  */
 class QuoteRequestBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Writer\QuoteRequestWriterInterface
-     */
     public function createQuoteRequestWriter(): QuoteRequestWriterInterface
     {
         return new QuoteRequestWriter(
@@ -64,9 +61,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Writer\QuoteRequestUserWriterInterface
-     */
     public function createQuoteRequestUserWriter(): QuoteRequestUserWriterInterface
     {
         return new QuoteRequestUserWriter(
@@ -80,9 +74,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Validator\QuoteRequestTimeValidatorInterface
-     */
     public function createQuoteRequestTimeValidator(): QuoteRequestTimeValidatorInterface
     {
         return new QuoteRequestTimeValidator(
@@ -90,9 +81,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Sender\QuoteRequestSenderInterface
-     */
     public function createQuoteRequestSender(): QuoteRequestSenderInterface
     {
         return new QuoteRequestSender(
@@ -101,9 +89,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Sender\QuoteRequestUserSenderInterface
-     */
     public function createQuoteRequestUserSender(): QuoteRequestUserSenderInterface
     {
         return new QuoteRequestUserSender(
@@ -112,9 +97,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Writer\QuoteRequestTerminatorInterface
-     */
     public function createQuoteRequestTerminator(): QuoteRequestTerminatorInterface
     {
         return new QuoteRequestTerminator(
@@ -125,9 +107,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Writer\QuoteRequestUserTerminatorInterface
-     */
     public function createQuoteRequestUserTerminator(): QuoteRequestUserTerminatorInterface
     {
         return new QuoteRequestUserTerminator(
@@ -137,9 +116,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Reader\QuoteRequestReaderInterface
-     */
     public function createQuoteRequestReader(): QuoteRequestReaderInterface
     {
         return new QuoteRequestReader(
@@ -148,9 +124,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Status\QuoteRequestStatusInterface
-     */
     public function createQuoteRequestStatus(): QuoteRequestStatusInterface
     {
         return new QuoteRequestStatus(
@@ -158,9 +131,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Status\QuoteRequestUserStatusInterface
-     */
     public function createQuoteRequestUserStatus(): QuoteRequestUserStatusInterface
     {
         return new QuoteRequestUserStatus(
@@ -168,9 +138,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\ReferenceGenerator\QuoteRequestReferenceGeneratorInterface
-     */
     public function createQuoteRequestReferenceGenerator(): QuoteRequestReferenceGeneratorInterface
     {
         return new QuoteRequestReferenceGenerator(
@@ -179,9 +146,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Sanitizer\QuoteRequestVersionSanitizerInterface
-     */
     public function createQuoteRequestVersionSanitizer(): QuoteRequestVersionSanitizerInterface
     {
         return new QuoteRequestVersionSanitizer(
@@ -190,9 +154,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Cleaner\QuoteRequestCleanerInterface
-     */
     public function createQuoteRequestCleaner(): QuoteRequestCleanerInterface
     {
         return new QuoteRequestCleaner(
@@ -201,25 +162,16 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Dependency\Facade\QuoteRequestToCompanyUserFacadeInterface
-     */
     public function getCompanyUserFacade(): QuoteRequestToCompanyUserFacadeInterface
     {
         return $this->getProvidedDependency(QuoteRequestDependencyProvider::FACADE_COMPANY_USER);
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Dependency\Facade\QuoteRequestToCalculationFacadeInterface
-     */
     public function getCalculationFacade(): QuoteRequestToCalculationFacadeInterface
     {
         return $this->getProvidedDependency(QuoteRequestDependencyProvider::FACADE_CALCULATION);
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Dependency\Facade\QuoteRequestToCartFacadeInterface
-     */
     public function getCartFacade(): QuoteRequestToCartFacadeInterface
     {
         return $this->getProvidedDependency(QuoteRequestDependencyProvider::FACADE_CART);
@@ -241,9 +193,6 @@ class QuoteRequestBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(QuoteRequestDependencyProvider::PLUGINS_QUOTE_REQUEST_USER_VALIDATOR);
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Business\Validator\QuoteValidatorInterface
-     */
     public function createQuoteValidator(): QuoteValidatorInterface
     {
         return new QuoteValidator(

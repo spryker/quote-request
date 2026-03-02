@@ -43,9 +43,6 @@ class SendQuoteRequestToUserTest extends Unit
      */
     protected QuoteTransfer $quoteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -56,9 +53,6 @@ class SendQuoteRequestToUserTest extends Unit
         $this->quoteTransfer = $this->tester->createQuoteWithCustomer($customerTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testSendQuoteRequestToUserWhenQuoteRequestStatusIsDraft(): void
     {
         // Arrange
@@ -77,9 +71,6 @@ class SendQuoteRequestToUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testSendQuoteRequestToUserThrowsErrorMessageQuoteRequestNotFound(): void
     {
         // Arrange
@@ -100,9 +91,6 @@ class SendQuoteRequestToUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testSendQuoteRequestToUserThrowsErrorMessageWhenQuoteRequestStatusNotDraft(): void
     {
         // Arrange
@@ -121,9 +109,6 @@ class SendQuoteRequestToUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testSendQuoteRequestToUserThrowsErrorMessageWhenEmptyQuoteItems(): void
     {
         // Arrange

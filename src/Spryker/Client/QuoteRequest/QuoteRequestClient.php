@@ -234,9 +234,6 @@ class QuoteRequestClient extends AbstractClient implements QuoteRequestClientInt
         return $this->getZedStub()->getQuoteRequest($quoteRequestFilterTransfer);
     }
 
-    /**
-     * @return \Spryker\Client\QuoteRequest\Zed\QuoteRequestStubInterface
-     */
     protected function getZedStub(): QuoteRequestStubInterface
     {
         return $this->getFactory()->createQuoteRequestStub();

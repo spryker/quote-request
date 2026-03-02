@@ -26,11 +26,6 @@ class QuoteRequestEntityManager extends AbstractEntityManager implements QuoteRe
      */
     protected const COLUMN_STATUS = 'Status';
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestTransfer
-     */
     public function createQuoteRequest(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestTransfer
     {
         $quoteRequestEntity = $this->getFactory()
@@ -45,11 +40,6 @@ class QuoteRequestEntityManager extends AbstractEntityManager implements QuoteRe
         return $quoteRequestTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestTransfer
-     */
     public function updateQuoteRequest(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestTransfer
     {
         $quoteRequestEntity = $this->getFactory()
@@ -66,11 +56,6 @@ class QuoteRequestEntityManager extends AbstractEntityManager implements QuoteRe
         return $quoteRequestTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionTransfer
-     */
     public function createQuoteRequestVersion(QuoteRequestVersionTransfer $quoteRequestVersionTransfer): QuoteRequestVersionTransfer
     {
         $quoteRequestVersionEntity = $this->getFactory()
@@ -84,11 +69,6 @@ class QuoteRequestEntityManager extends AbstractEntityManager implements QuoteRe
         return $quoteRequestVersionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionTransfer
-     */
     public function updateQuoteRequestVersion(QuoteRequestVersionTransfer $quoteRequestVersionTransfer): QuoteRequestVersionTransfer
     {
         $quoteRequestVersionEntity = $this->getFactory()
@@ -105,11 +85,6 @@ class QuoteRequestEntityManager extends AbstractEntityManager implements QuoteRe
         return $quoteRequestVersionTransfer;
     }
 
-    /**
-     * @param \DateTime $validUntil
-     *
-     * @return void
-     */
     public function closeOutdatedQuoteRequests(DateTime $validUntil): void
     {
         $this->getFactory()
@@ -119,13 +94,6 @@ class QuoteRequestEntityManager extends AbstractEntityManager implements QuoteRe
             ->update([static::COLUMN_STATUS => SharedQuoteRequestConfig::STATUS_CLOSED]);
     }
 
-    /**
-     * @param string $quoteRequestReference
-     * @param string $fromStatus
-     * @param string $toStatus
-     *
-     * @return bool
-     */
     public function updateQuoteRequestStatus(string $quoteRequestReference, string $fromStatus, string $toStatus): bool
     {
         return (bool)$this->getFactory()

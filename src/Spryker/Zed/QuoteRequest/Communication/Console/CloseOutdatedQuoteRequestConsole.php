@@ -28,9 +28,6 @@ class CloseOutdatedQuoteRequestConsole extends Console
      */
     protected const COMMAND_DESCRIPTION = 'Updates status to "closed" for all requests for quote where valid_until less than current time.';
 
-    /**
-     * @return void
-     */
     protected function configure(): void
     {
         parent::configure();
@@ -40,12 +37,6 @@ class CloseOutdatedQuoteRequestConsole extends Console
             ->setHelp('<info>' . static::COMMAND_NAME . ' -h</info>');
     }
 
-    /**
-     * @param \Symfony\Component\Console\Input\InputInterface $input
-     * @param \Symfony\Component\Console\Output\OutputInterface $output
-     *
-     * @return int
-     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->getFacade()->closeOutdatedQuoteRequests();

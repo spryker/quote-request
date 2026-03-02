@@ -11,9 +11,6 @@ use Spryker\Shared\Kernel\Transfer\TransferInterface;
 
 interface QuoteRequestToZedRequestClientInterface
 {
-    /**
-     * @return void
-     */
     public function addFlashMessagesFromLastZedRequest(): void;
 
     /**

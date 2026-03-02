@@ -74,12 +74,6 @@ class QuoteRequestBusinessTester extends Actor
      */
     public const GLOSSARY_KEY_QUOTE_REQUEST_EMPTY_QUOTE_ITEMS = 'quote_request.validation.error.empty_quote_items';
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestTransfer
-     */
     public function createQuoteRequest(
         QuoteRequestVersionTransfer $quoteRequestVersionTransfer,
         CompanyUserTransfer $companyUserTransfer
@@ -90,12 +84,6 @@ class QuoteRequestBusinessTester extends Actor
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param array $metadata
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionTransfer
-     */
     public function createQuoteRequestVersion(QuoteTransfer $quoteTransfer, array $metadata = []): QuoteRequestVersionTransfer
     {
         return $this->haveQuoteRequestVersion([
@@ -104,11 +92,6 @@ class QuoteRequestBusinessTester extends Actor
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer
-     */
     public function createCompanyUser(CustomerTransfer $customerTransfer): CompanyUserTransfer
     {
         $companyTransfer = $this->createCompany();
@@ -124,9 +107,6 @@ class QuoteRequestBusinessTester extends Actor
         );
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CompanyTransfer
-     */
     public function createCompany(): CompanyTransfer
     {
         return $this->haveCompany(
@@ -139,11 +119,6 @@ class QuoteRequestBusinessTester extends Actor
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyTransfer $companyTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyBusinessUnitTransfer
-     */
     public function createCompanyBusinessUnit(CompanyTransfer $companyTransfer): CompanyBusinessUnitTransfer
     {
         return $this->haveCompanyBusinessUnit(
@@ -156,11 +131,6 @@ class QuoteRequestBusinessTester extends Actor
         );
     }
 
-    /**
-     * @param int $sourcePrice
-     *
-     * @return \Generated\Shared\Transfer\ShipmentTransfer
-     */
     public function createShipmentWithSourcePrice(int $sourcePrice): ShipmentTransfer
     {
         $shipmentMethodTransfer = $this->haveShipmentMethod();
@@ -170,11 +140,6 @@ class QuoteRequestBusinessTester extends Actor
         return $shipmentTransfer->setMethod($shipmentMethodTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function createQuoteWithCustomer(CustomerTransfer $customerTransfer): QuoteTransfer
     {
         return (new QuoteBuilder())
@@ -191,13 +156,6 @@ class QuoteRequestBusinessTester extends Actor
             ->setCustomer($customerTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param array $metadata
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestTransfer
-     */
     public function haveQuoteRequestInDraftStatus(
         CompanyUserTransfer $companyUserTransfer,
         QuoteTransfer $quoteTransfer,
@@ -209,11 +167,6 @@ class QuoteRequestBusinessTester extends Actor
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequest
-     *
-     * @return void
-     */
     public function addCleanupQuoteRequest(QuoteRequestTransfer $quoteRequest): void
     {
         $this->addCleanup(function () use ($quoteRequest): void {
@@ -221,12 +174,6 @@ class QuoteRequestBusinessTester extends Actor
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestTransfer
-     */
     public function haveQuoteRequestInWaitingStatus(
         CompanyUserTransfer $companyUserTransfer,
         QuoteTransfer $quoteTransfer
@@ -244,14 +191,6 @@ class QuoteRequestBusinessTester extends Actor
         return $quoteRequest;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param string|null $validUntil
-     * @param bool|null $isLatestVersionVisible
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestTransfer
-     */
     public function haveQuoteRequestInInProgressStatus(
         CompanyUserTransfer $companyUserTransfer,
         QuoteTransfer $quoteTransfer,
@@ -277,14 +216,6 @@ class QuoteRequestBusinessTester extends Actor
         return $quoteRequestTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param string|null $validUntil
-     * @param bool|null $isLatestVersionVisible
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestTransfer
-     */
     public function haveQuoteRequestInReadyStatus(
         CompanyUserTransfer $companyUserTransfer,
         QuoteTransfer $quoteTransfer,
@@ -309,11 +240,6 @@ class QuoteRequestBusinessTester extends Actor
         return $quoteRequest;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestFilterTransfer
-     */
     public function createFilterTransfer(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestFilterTransfer
     {
         return (new QuoteRequestFilterTransfer())

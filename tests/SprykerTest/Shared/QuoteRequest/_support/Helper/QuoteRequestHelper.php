@@ -20,11 +20,6 @@ class QuoteRequestHelper extends Module
     use DataCleanupHelperTrait;
     use LocatorHelperTrait;
 
-    /**
-     * @param array $seed
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestTransfer
-     */
     public function haveQuoteRequest(array $seed = []): QuoteRequestTransfer
     {
         $quoteRequestTransfer = (new QuoteRequestBuilder($seed))->build();
@@ -41,11 +36,6 @@ class QuoteRequestHelper extends Module
         return $quoteRequestTransfer;
     }
 
-    /**
-     * @param array $seed
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionTransfer
-     */
     public function haveQuoteRequestVersion(array $seed = []): QuoteRequestVersionTransfer
     {
         $quoteRequestVersionTransfer = (new QuoteRequestVersionBuilder($seed))->build();

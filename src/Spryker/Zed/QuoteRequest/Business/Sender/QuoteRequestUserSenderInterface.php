@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\QuoteRequestResponseTransfer;
 
 interface QuoteRequestUserSenderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestFilterTransfer $quoteRequestFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function sendQuoteRequestToCustomer(QuoteRequestFilterTransfer $quoteRequestFilterTransfer): QuoteRequestResponseTransfer;
 }

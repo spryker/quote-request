@@ -47,10 +47,6 @@ class QuoteRequestUserSender implements QuoteRequestUserSenderInterface
      */
     protected $quoteRequestReader;
 
-    /**
-     * @param \Spryker\Zed\QuoteRequest\Persistence\QuoteRequestEntityManagerInterface $quoteRequestEntityManager
-     * @param \Spryker\Zed\QuoteRequest\Business\Reader\QuoteRequestReaderInterface $quoteRequestReader
-     */
     public function __construct(
         QuoteRequestEntityManagerInterface $quoteRequestEntityManager,
         QuoteRequestReaderInterface $quoteRequestReader
@@ -59,11 +55,6 @@ class QuoteRequestUserSender implements QuoteRequestUserSenderInterface
         $this->quoteRequestReader = $quoteRequestReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestFilterTransfer $quoteRequestFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function sendQuoteRequestToCustomer(QuoteRequestFilterTransfer $quoteRequestFilterTransfer): QuoteRequestResponseTransfer
     {
         $quoteRequestResponseTransfer = $this->quoteRequestReader->getQuoteRequest($quoteRequestFilterTransfer);
@@ -90,11 +81,6 @@ class QuoteRequestUserSender implements QuoteRequestUserSenderInterface
         return $quoteRequestResponseTransfer->setQuoteRequest($quoteRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function validateQuoteRequestBeforeSend(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestResponseTransfer
     {
         if ($quoteRequestTransfer->getStatus() !== SharedQuoteRequestConfig::STATUS_IN_PROGRESS) {
@@ -113,11 +99,6 @@ class QuoteRequestUserSender implements QuoteRequestUserSenderInterface
             ->setIsSuccessful(true);
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function getErrorResponse(string $message): QuoteRequestResponseTransfer
     {
         $messageTransfer = (new MessageTransfer())
@@ -128,11 +109,6 @@ class QuoteRequestUserSender implements QuoteRequestUserSenderInterface
             ->addMessage($messageTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return bool
-     */
     protected function isQuoteRequestNonConcurrent(QuoteRequestTransfer $quoteRequestTransfer): bool
     {
         return $this->quoteRequestEntityManager->updateQuoteRequestStatus(

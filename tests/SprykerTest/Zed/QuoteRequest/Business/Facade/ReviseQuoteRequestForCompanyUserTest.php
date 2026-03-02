@@ -42,9 +42,6 @@ class ReviseQuoteRequestForCompanyUserTest extends Unit
      */
     protected QuoteTransfer $quoteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -55,9 +52,6 @@ class ReviseQuoteRequestForCompanyUserTest extends Unit
         $this->quoteTransfer = $this->tester->createQuoteWithCustomer($customerTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testReviseQuoteRequestForCompanyUserCreatesNewQuoteRequestVersionFromWaitingStatus(): void
     {
         // Arrange
@@ -81,9 +75,6 @@ class ReviseQuoteRequestForCompanyUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReviseQuoteRequestForCompanyUserCreatesNewQuoteRequestVersionFromReadyStatus(): void
     {
         // Arrange
@@ -107,9 +98,6 @@ class ReviseQuoteRequestForCompanyUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReviseQuoteRequestForCompanyUserThrowsErrorMessageQuoteRequestNotFound(): void
     {
         // Arrange
@@ -130,9 +118,6 @@ class ReviseQuoteRequestForCompanyUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReviseQuoteRequestForCompanyUserThrowsErrorMessageWhenQuoteRequestStatusNotRevisable(): void
     {
         // Arrange

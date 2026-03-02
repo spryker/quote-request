@@ -41,9 +41,6 @@ class QuoteRequestReaderTest extends Unit
      */
     protected QuoteTransfer $quoteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -54,9 +51,6 @@ class QuoteRequestReaderTest extends Unit
         $this->quoteTransfer = $this->tester->createQuoteWithCustomer($customerTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetQuoteRequestCollectionByFilterReturnsQuoteRequestsOfAnonymizedCustomers(): void
     {
         // Arrange

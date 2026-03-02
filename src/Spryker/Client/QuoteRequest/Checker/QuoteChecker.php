@@ -20,31 +20,16 @@ class QuoteChecker implements QuoteCheckerInterface
      */
     protected const SHIPMENT_EXPENSE_TYPE = 'SHIPMENT_EXPENSE_TYPE';
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     public function isEditableQuoteRequestVersion(QuoteTransfer $quoteTransfer): bool
     {
         return $quoteTransfer->getQuoteRequestReference() && !$quoteTransfer->getQuoteRequestVersionReference();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     public function isEditableQuoteShipmentSourcePrice(QuoteTransfer $quoteTransfer): bool
     {
         return !$quoteTransfer->getQuoteRequestReference() && $this->isShipmentSourcePriceSet($quoteTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     protected function isShipmentSourcePriceSet(QuoteTransfer $quoteTransfer): bool
     {
         $shipmentTransfer = $this->findQuoteLevelShipment($quoteTransfer);
@@ -85,11 +70,6 @@ class QuoteChecker implements QuoteCheckerInterface
         return null;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShipmentTransfer $shipmentTransfer
-     *
-     * @return \Generated\Shared\Transfer\MoneyValueTransfer|null
-     */
     protected function extractShipmentSourcePrice(ShipmentTransfer $shipmentTransfer): ?MoneyValueTransfer
     {
         if ($shipmentTransfer->getMethod()) {

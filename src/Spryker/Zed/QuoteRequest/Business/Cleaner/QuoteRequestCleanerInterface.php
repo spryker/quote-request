@@ -9,10 +9,5 @@ namespace Spryker\Zed\QuoteRequest\Business\Cleaner;
 
 interface QuoteRequestCleanerInterface
 {
-    /**
-     * @param int $idCompanyUser
-     *
-     * @return void
-     */
     public function deleteQuoteRequestsByIdCompanyUser(int $idCompanyUser): void;
 }

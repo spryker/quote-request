@@ -35,10 +35,6 @@ class QuoteRequestReader implements QuoteRequestReaderInterface
      */
     protected $companyUserFacade;
 
-    /**
-     * @param \Spryker\Zed\QuoteRequest\Persistence\QuoteRequestRepositoryInterface $quoteRequestRepository
-     * @param \Spryker\Zed\QuoteRequest\Dependency\Facade\QuoteRequestToCompanyUserFacadeInterface $companyUserFacade
-     */
     public function __construct(
         QuoteRequestRepositoryInterface $quoteRequestRepository,
         QuoteRequestToCompanyUserFacadeInterface $companyUserFacade
@@ -47,11 +43,6 @@ class QuoteRequestReader implements QuoteRequestReaderInterface
         $this->companyUserFacade = $companyUserFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestFilterTransfer $quoteRequestFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function getQuoteRequest(QuoteRequestFilterTransfer $quoteRequestFilterTransfer): QuoteRequestResponseTransfer
     {
         $quoteRequestFilterTransfer->requireQuoteRequestReference();
@@ -94,11 +85,6 @@ class QuoteRequestReader implements QuoteRequestReaderInterface
             ->setQuoteRequest($quoteRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestFilterTransfer $quoteRequestFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestCollectionTransfer
-     */
     public function getQuoteRequestCollectionByFilter(QuoteRequestFilterTransfer $quoteRequestFilterTransfer): QuoteRequestCollectionTransfer
     {
         $quoteRequestCollectionTransfer = $this->quoteRequestRepository
@@ -114,11 +100,6 @@ class QuoteRequestReader implements QuoteRequestReaderInterface
         return $quoteRequestCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionFilterTransfer $quoteRequestVersionFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionCollectionTransfer
-     */
     public function getQuoteRequestVersionCollectionByFilter(
         QuoteRequestVersionFilterTransfer $quoteRequestVersionFilterTransfer
     ): QuoteRequestVersionCollectionTransfer {
@@ -126,11 +107,6 @@ class QuoteRequestReader implements QuoteRequestReaderInterface
             ->getQuoteRequestVersionCollectionByFilter($quoteRequestVersionFilterTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return string|null
-     */
     public function findCustomerReference(CompanyUserTransfer $companyUserTransfer): ?string
     {
         $customerReferences = $this->companyUserFacade
@@ -139,12 +115,6 @@ class QuoteRequestReader implements QuoteRequestReaderInterface
         return array_shift($customerReferences);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestCollectionTransfer $quoteRequestCollectionTransfer
-     * @param bool $withVersions
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestCollectionTransfer
-     */
     protected function expandQuoteRequestCollection(
         QuoteRequestCollectionTransfer $quoteRequestCollectionTransfer,
         bool $withVersions = false
@@ -177,11 +147,6 @@ class QuoteRequestReader implements QuoteRequestReaderInterface
         return $quoteRequestCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestCollectionTransfer $quoteRequestCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestCollectionTransfer
-     */
     protected function expandQuoteRequestCollectionWithBusinessUnits(
         QuoteRequestCollectionTransfer $quoteRequestCollectionTransfer
     ): QuoteRequestCollectionTransfer {
@@ -233,11 +198,6 @@ class QuoteRequestReader implements QuoteRequestReaderInterface
         return $companyUserTransferMap;
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function getErrorResponse(string $message): QuoteRequestResponseTransfer
     {
         $messageTransfer = (new MessageTransfer())

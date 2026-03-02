@@ -24,11 +24,6 @@ class QuoteRequestToCartFacadeBridge implements QuoteRequestToCartFacadeInterfac
         $this->cartFacade = $cartFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function reloadItems(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         return $this->cartFacade->reloadItems($quoteTransfer);

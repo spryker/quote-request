@@ -13,22 +13,9 @@ use Generated\Shared\Transfer\QuoteTransfer;
 
 interface QuoteRequestTerminatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestFilterTransfer $quoteRequestFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function cancelQuoteRequest(QuoteRequestFilterTransfer $quoteRequestFilterTransfer): QuoteRequestResponseTransfer;
 
-    /**
-     * @return void
-     */
     public function closeOutdatedQuoteRequests(): void;
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function closeQuoteRequest(QuoteTransfer $quoteTransfer): void;
 }

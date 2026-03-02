@@ -30,9 +30,6 @@ use Spryker\Client\QuoteRequest\Zed\QuoteRequestStubInterface;
  */
 class QuoteRequestFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\QuoteRequest\Converter\QuoteRequestConverterInterface
-     */
     public function createQuoteRequestConverter(): QuoteRequestConverterInterface
     {
         return new QuoteRequestConverter(
@@ -43,9 +40,6 @@ class QuoteRequestFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\QuoteRequest\Validator\QuoteValidatorInterface
-     */
     public function createQuoteValidator(): QuoteValidatorInterface
     {
         return new QuoteValidator(
@@ -53,9 +47,6 @@ class QuoteRequestFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\QuoteRequest\Creator\QuoteRequestCreatorInterface
-     */
     public function createQuoteRequestCreator(): QuoteRequestCreatorInterface
     {
         return new QuoteRequestCreator(
@@ -64,57 +55,36 @@ class QuoteRequestFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\QuoteRequest\Status\QuoteRequestStatusInterface
-     */
     public function createQuoteRequestStatus(): QuoteRequestStatusInterface
     {
         return new QuoteRequestStatus($this->getConfig());
     }
 
-    /**
-     * @return \Spryker\Client\QuoteRequest\Zed\QuoteRequestStubInterface
-     */
     public function createQuoteRequestStub(): QuoteRequestStubInterface
     {
         return new QuoteRequestStub($this->getZedRequestClient());
     }
 
-    /**
-     * @return \Spryker\Client\QuoteRequest\Checker\QuoteCheckerInterface
-     */
     public function createQuoteChecker(): QuoteCheckerInterface
     {
         return new QuoteChecker();
     }
 
-    /**
-     * @return \Spryker\Client\QuoteRequest\Dependency\Client\QuoteRequestToZedRequestClientInterface
-     */
     public function getZedRequestClient(): QuoteRequestToZedRequestClientInterface
     {
         return $this->getProvidedDependency(QuoteRequestDependencyProvider::CLIENT_ZED_REQUEST);
     }
 
-    /**
-     * @return \Spryker\Client\QuoteRequest\Dependency\Client\QuoteRequestToCartClientInterface
-     */
     public function getCartClient(): QuoteRequestToCartClientInterface
     {
         return $this->getProvidedDependency(QuoteRequestDependencyProvider::CLIENT_CART);
     }
 
-    /**
-     * @return \Spryker\Client\QuoteRequest\Dependency\Client\QuoteRequestToPersistentCartClientInterface
-     */
     public function getPersistentCartClient(): QuoteRequestToPersistentCartClientInterface
     {
         return $this->getProvidedDependency(QuoteRequestDependencyProvider::CLIENT_PERSISTENT_CART);
     }
 
-    /**
-     * @return \Spryker\Client\QuoteRequest\Dependency\Client\QuoteRequestToQuoteClientInterface
-     */
     public function getQuoteClient(): QuoteRequestToQuoteClientInterface
     {
         return $this->getProvidedDependency(QuoteRequestDependencyProvider::CLIENT_QUOTE);

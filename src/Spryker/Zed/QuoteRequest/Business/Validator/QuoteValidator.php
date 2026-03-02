@@ -35,11 +35,6 @@ class QuoteValidator implements QuoteValidatorInterface
         $this->quoteRequestPreCreateCheckPlugins = $quoteRequestPreCreateCheckPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function isQuoteApplicableForQuoteRequest(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestResponseTransfer
     {
         if (!$this->checkIsQuoteApplicableForQuoteRequest($quoteRequestTransfer)) {
@@ -55,11 +50,6 @@ class QuoteValidator implements QuoteValidatorInterface
             ->setIsSuccessful(true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return bool
-     */
     public function checkIsQuoteApplicableForQuoteRequest(QuoteRequestTransfer $quoteRequestTransfer): bool
     {
         $quoteTransfer = $quoteRequestTransfer->getLatestVersionOrFail()->getQuoteOrFail();
@@ -79,11 +69,6 @@ class QuoteValidator implements QuoteValidatorInterface
         return $this->executeQuoteRequestQuoteCheckPlugins($quoteRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     protected function canWriteToQuote(QuoteTransfer $quoteTransfer): bool
     {
         if ($this->isOwnerOfCart($quoteTransfer) || $this->canCompanyUserWriteToQuote($quoteTransfer)) {
@@ -93,11 +78,6 @@ class QuoteValidator implements QuoteValidatorInterface
         return false;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return bool
-     */
     protected function executeQuoteRequestQuoteCheckPlugins(QuoteRequestTransfer $quoteRequestTransfer): bool
     {
         foreach ($this->quoteRequestPreCreateCheckPlugins as $quoteRequestQuoteCheckPlugin) {
@@ -109,21 +89,11 @@ class QuoteValidator implements QuoteValidatorInterface
         return true;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     protected function isOwnerOfCart(QuoteTransfer $quoteTransfer): bool
     {
         return ($quoteTransfer->getCustomerReference() === $quoteTransfer->getCustomer()->getCustomerReference());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     protected function canCompanyUserWriteToQuote(QuoteTransfer $quoteTransfer): bool
     {
         return $quoteTransfer->getCompanyUserId()

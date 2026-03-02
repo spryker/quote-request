@@ -54,11 +54,6 @@ class QuoteRequestRepository extends AbstractRepository implements QuoteRequestR
             ->setPagination($quoteRequestFilterTransfer->getPagination());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionFilterTransfer $quoteRequestVersionFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionCollectionTransfer
-     */
     public function getQuoteRequestVersionCollectionByFilter(
         QuoteRequestVersionFilterTransfer $quoteRequestVersionFilterTransfer
     ): QuoteRequestVersionCollectionTransfer {
@@ -149,12 +144,6 @@ class QuoteRequestRepository extends AbstractRepository implements QuoteRequestR
         return $quoteRequestIds->toArray();
     }
 
-    /**
-     * @param \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequestQuery $quoteRequestQuery
-     * @param \Generated\Shared\Transfer\QuoteRequestFilterTransfer $quoteRequestFilterTransfer
-     *
-     * @return \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequestQuery
-     */
     protected function setQuoteRequestFilters(
         SpyQuoteRequestQuery $quoteRequestQuery,
         QuoteRequestFilterTransfer $quoteRequestFilterTransfer
@@ -218,12 +207,6 @@ class QuoteRequestRepository extends AbstractRepository implements QuoteRequestR
         return $quoteRequestQuery;
     }
 
-    /**
-     * @param \Propel\Runtime\ActiveQuery\ModelCriteria $query
-     * @param \Generated\Shared\Transfer\PaginationTransfer $paginationTransfer
-     *
-     * @return \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequestQuery
-     */
     protected function preparePagination(ModelCriteria $query, PaginationTransfer $paginationTransfer): SpyQuoteRequestQuery
     {
         $page = $paginationTransfer

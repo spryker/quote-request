@@ -41,9 +41,6 @@ class GetQuoteRequestCollectionByFilterTest extends Unit
      */
     protected QuoteTransfer $quoteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -54,9 +51,6 @@ class GetQuoteRequestCollectionByFilterTest extends Unit
         $this->quoteTransfer = $this->tester->createQuoteWithCustomer($customerTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetQuoteRequestCollectionByFilterRetrievesCustomerQuoteRequests(): void
     {
         // Arrange
@@ -75,9 +69,6 @@ class GetQuoteRequestCollectionByFilterTest extends Unit
         $this->assertCount(2, $quoteRequestCollectionTransfer->getQuoteRequests());
     }
 
-    /**
-     * @return void
-     */
     public function testGetQuoteRequestCollectionByFilterRetrievesCustomerQuoteRequestByReference(): void
     {
         // Arrange

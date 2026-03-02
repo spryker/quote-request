@@ -25,11 +25,6 @@ class QuoteRequestToPersistentCartClientBridge implements QuoteRequestToPersiste
         $this->persistentCartClient = $persistentCartClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteResponseTransfer
-     */
     public function persistQuote(QuoteTransfer $quoteTransfer): QuoteResponseTransfer
     {
         return $this->persistentCartClient->persistQuote($quoteTransfer);

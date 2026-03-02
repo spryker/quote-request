@@ -63,9 +63,6 @@ class IsQuoteRequestVersionReadyForCheckoutTest extends Unit
      */
     protected QuoteTransfer $quoteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -76,9 +73,6 @@ class IsQuoteRequestVersionReadyForCheckoutTest extends Unit
         $this->quoteTransfer = $this->tester->createQuoteWithCustomer($customerTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testIsQuoteRequestVersionReadyForCheckoutChecksQuoteRequestInQuoteWhenValidUntilNotSet(): void
     {
         // Arrange
@@ -97,9 +91,6 @@ class IsQuoteRequestVersionReadyForCheckoutTest extends Unit
         $this->assertTrue($isValid);
     }
 
-    /**
-     * @return void
-     */
     public function testIsQuoteRequestVersionReadyForCheckoutChecksQuoteRequestInQuoteWhenValidUntilSet(): void
     {
         // Arrange
@@ -122,9 +113,6 @@ class IsQuoteRequestVersionReadyForCheckoutTest extends Unit
         $this->assertTrue($isValid);
     }
 
-    /**
-     * @return void
-     */
     public function testIsQuoteRequestVersionReadyForCheckoutSkipCheckWhenQuoteRequestVersionReferenceNotProvided(): void
     {
         // Arrange
@@ -139,9 +127,6 @@ class IsQuoteRequestVersionReadyForCheckoutTest extends Unit
         $this->assertTrue($isValid);
     }
 
-    /**
-     * @return void
-     */
     public function testIsQuoteRequestVersionReadyForCheckoutThrowsErrorMessageQuoteRequestVersionNotFound(): void
     {
         // Arrange
@@ -162,9 +147,6 @@ class IsQuoteRequestVersionReadyForCheckoutTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testIsQuoteRequestVersionReadyForCheckoutThrowsErrorMessageQuoteRequestNotReady(): void
     {
         // Arrange
@@ -188,9 +170,6 @@ class IsQuoteRequestVersionReadyForCheckoutTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testIsQuoteRequestVersionReadyForCheckoutThrowsErrorMessageQuoteRequestWrongValidUntil(): void
     {
         // Arrange

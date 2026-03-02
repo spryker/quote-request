@@ -54,12 +54,6 @@ class QuoteRequestTerminator implements QuoteRequestTerminatorInterface
      */
     protected $quoteRequestStatus;
 
-    /**
-     * @param \Spryker\Zed\QuoteRequest\Persistence\QuoteRequestEntityManagerInterface $quoteRequestEntityManager
-     * @param \Spryker\Zed\QuoteRequest\Persistence\QuoteRequestRepositoryInterface $quoteRequestRepository
-     * @param \Spryker\Zed\QuoteRequest\Business\Reader\QuoteRequestReaderInterface $quoteRequestReader
-     * @param \Spryker\Zed\QuoteRequest\Business\Status\QuoteRequestStatusInterface $quoteRequestStatus
-     */
     public function __construct(
         QuoteRequestEntityManagerInterface $quoteRequestEntityManager,
         QuoteRequestRepositoryInterface $quoteRequestRepository,
@@ -72,11 +66,6 @@ class QuoteRequestTerminator implements QuoteRequestTerminatorInterface
         $this->quoteRequestStatus = $quoteRequestStatus;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestFilterTransfer $quoteRequestFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function cancelQuoteRequest(QuoteRequestFilterTransfer $quoteRequestFilterTransfer): QuoteRequestResponseTransfer
     {
         return $this->getTransactionHandler()->handleTransaction(function () use ($quoteRequestFilterTransfer) {
@@ -84,11 +73,6 @@ class QuoteRequestTerminator implements QuoteRequestTerminatorInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestFilterTransfer $quoteRequestFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function executeCancelQuoteRequestTransaction(QuoteRequestFilterTransfer $quoteRequestFilterTransfer): QuoteRequestResponseTransfer
     {
         $quoteRequestFilterTransfer->requireIdCompanyUser();
@@ -116,19 +100,11 @@ class QuoteRequestTerminator implements QuoteRequestTerminatorInterface
             ->setIsSuccessful(true);
     }
 
-    /**
-     * @return void
-     */
     public function closeOutdatedQuoteRequests(): void
     {
         $this->quoteRequestEntityManager->closeOutdatedQuoteRequests(new DateTime());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function closeQuoteRequest(QuoteTransfer $quoteTransfer): void
     {
         if (!$quoteTransfer->getQuoteRequestVersionReference()) {
@@ -146,11 +122,6 @@ class QuoteRequestTerminator implements QuoteRequestTerminatorInterface
         $this->quoteRequestEntityManager->updateQuoteRequest($quoteRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return bool
-     */
     protected function isQuoteRequestNonConcurrent(QuoteRequestTransfer $quoteRequestTransfer): bool
     {
         return $this->quoteRequestEntityManager->updateQuoteRequestStatus(
@@ -160,11 +131,6 @@ class QuoteRequestTerminator implements QuoteRequestTerminatorInterface
         );
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function getErrorResponse(string $message): QuoteRequestResponseTransfer
     {
         $messageTransfer = (new MessageTransfer())

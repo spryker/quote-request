@@ -28,9 +28,6 @@ class DeleteQuoteRequestsByIdCompanyUserTest extends Unit
      */
     protected QuoteRequestBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testDeleteQuoteRequestsForCompanyUserWillDeleteAllAssignedQuoteRequests(): void
     {
         // Arrange

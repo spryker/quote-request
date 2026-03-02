@@ -44,9 +44,6 @@ class CloseOutdatedQuoteRequestsTest extends Unit
      */
     protected QuoteTransfer $quoteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -80,9 +77,6 @@ class CloseOutdatedQuoteRequestsTest extends Unit
         $this->assertSame(SharedQuoteRequestConfig::STATUS_CLOSED, $storedQuoteRequestTransfer->getStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testCloseOutdatedQuoteRequestsNotUpdatesQuoteRequestStatusToClosedWhenQuoteRequestNotReady(): void
     {
         // Arrange
@@ -101,9 +95,6 @@ class CloseOutdatedQuoteRequestsTest extends Unit
         $this->assertSame($storedQuoteRequestTransfer->getStatus(), SharedQuoteRequestConfig::STATUS_IN_PROGRESS);
     }
 
-    /**
-     * @return void
-     */
     public function testCloseOutdatedQuoteRequestsNotUpdatesQuoteRequestStatusToClosedWhenValidUntilNotSet(): void
     {
         // Arrange
@@ -117,9 +108,6 @@ class CloseOutdatedQuoteRequestsTest extends Unit
         $this->assertSame($storedQuoteRequestTransfer->getStatus(), SharedQuoteRequestConfig::STATUS_READY);
     }
 
-    /**
-     * @return void
-     */
     public function testCloseOutdatedQuoteRequestsNotUpdatesQuoteRequestStatusToClosedWhenValidUntilGreaterCurrentTime(): void
     {
         // Arrange
@@ -137,11 +125,6 @@ class CloseOutdatedQuoteRequestsTest extends Unit
         $this->assertSame($storedQuoteRequestTransfer->getStatus(), SharedQuoteRequestConfig::STATUS_READY);
     }
 
-    /**
-     * @param string $quoteRequestReference
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestTransfer
-     */
     protected function getQuoteRequestByReference(string $quoteRequestReference): QuoteRequestTransfer
     {
         $quoteRequestFilterTransfer = (new QuoteRequestFilterTransfer())

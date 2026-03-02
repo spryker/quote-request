@@ -25,10 +25,6 @@ class QuoteRequestCleaner implements QuoteRequestCleanerInterface
      */
     protected $quoteRequestEntityManager;
 
-    /**
-     * @param \Spryker\Zed\QuoteRequest\Persistence\QuoteRequestRepositoryInterface $quoteRequestRepository
-     * @param \Spryker\Zed\QuoteRequest\Persistence\QuoteRequestEntityManagerInterface $quoteRequestEntityManager
-     */
     public function __construct(
         QuoteRequestRepositoryInterface $quoteRequestRepository,
         QuoteRequestEntityManagerInterface $quoteRequestEntityManager
@@ -37,11 +33,6 @@ class QuoteRequestCleaner implements QuoteRequestCleanerInterface
         $this->quoteRequestEntityManager = $quoteRequestEntityManager;
     }
 
-    /**
-     * @param int $idCompanyUser
-     *
-     * @return void
-     */
     public function deleteQuoteRequestsByIdCompanyUser(int $idCompanyUser): void
     {
         $quoteRequestIds = $this->quoteRequestRepository->findQuoteRequestIdsByIdCompanyUser($idCompanyUser);

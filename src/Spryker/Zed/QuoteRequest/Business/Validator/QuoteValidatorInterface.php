@@ -12,17 +12,7 @@ use Generated\Shared\Transfer\QuoteRequestTransfer;
 
 interface QuoteValidatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function isQuoteApplicableForQuoteRequest(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return bool
-     */
     public function checkIsQuoteApplicableForQuoteRequest(QuoteRequestTransfer $quoteRequestTransfer): bool;
 }

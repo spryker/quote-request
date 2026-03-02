@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\QuoteRequestResponseTransfer;
 
 interface QuoteRequestUserTerminatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestFilterTransfer $quoteRequestFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function cancelQuoteRequest(QuoteRequestFilterTransfer $quoteRequestFilterTransfer): QuoteRequestResponseTransfer;
 }

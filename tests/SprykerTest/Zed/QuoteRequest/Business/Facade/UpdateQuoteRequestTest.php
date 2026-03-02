@@ -43,9 +43,6 @@ class UpdateQuoteRequestTest extends Unit
      */
     protected QuoteTransfer $quoteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -56,9 +53,6 @@ class UpdateQuoteRequestTest extends Unit
         $this->quoteTransfer = $this->tester->createQuoteWithCustomer($customerTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestUpdatesQuoteRequestVersionMetadataAndQuote(): void
     {
         // Arrange
@@ -85,9 +79,6 @@ class UpdateQuoteRequestTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestSanitizesSourcePrices(): void
     {
         // Arrange
@@ -115,9 +106,6 @@ class UpdateQuoteRequestTest extends Unit
         $this->assertEmpty($itemTransfer->getSourceUnitGrossPrice());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestThrowsExceptionWithEmptyQuoteRequestReference(): void
     {
         // Arrange
@@ -130,9 +118,6 @@ class UpdateQuoteRequestTest extends Unit
         $this->tester->getFacade()->updateQuoteRequest($quoteRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestThrowsExceptionWithEmptyCompanyUser(): void
     {
         // Arrange
@@ -146,9 +131,6 @@ class UpdateQuoteRequestTest extends Unit
         $this->tester->getFacade()->updateQuoteRequest($quoteRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestThrowsExceptionWithEmptyIdCompanyUser(): void
     {
         // Arrange
@@ -162,9 +144,6 @@ class UpdateQuoteRequestTest extends Unit
         $this->tester->getFacade()->updateQuoteRequest($quoteRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestThrowsErrorMessageQuoteRequestNotFound(): void
     {
         // Arrange
@@ -182,9 +161,6 @@ class UpdateQuoteRequestTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateQuoteRequestThrowsErrorMessageQuoteRequestStatusNotEditable(): void
     {
         // Arrange

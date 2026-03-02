@@ -19,11 +19,6 @@ interface QuoteRequestToCompanyUserFacadeInterface
      */
     public function getCustomerReferencesByCompanyUserIds(array $companyUserIds): array;
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserCriteriaFilterTransfer $companyUserCriteriaFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserCollectionTransfer
-     */
     public function getCompanyUserCollection(
         CompanyUserCriteriaFilterTransfer $companyUserCriteriaFilterTransfer
     ): CompanyUserCollectionTransfer;

@@ -56,9 +56,6 @@ class QuoteRequestConverterTest extends Unit
      */
     protected $quoteRequestConverterMock;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -66,9 +63,6 @@ class QuoteRequestConverterTest extends Unit
         $this->quoteRequestConverterMock = $this->createQuoteRequestConverterMock();
     }
 
-    /**
-     * @return void
-     */
     public function testConvertQuoteRequestToLockedQuoteWithoutValidUntilDate(): void
     {
         // Arrange
@@ -81,9 +75,6 @@ class QuoteRequestConverterTest extends Unit
         $this->assertTrue($quoteResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testConvertQuoteRequestToLockedQuoteWithValidUntilDate(): void
     {
         // Arrange
@@ -99,9 +90,6 @@ class QuoteRequestConverterTest extends Unit
         $this->assertTrue($quoteResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testConvertQuoteRequestToLockedQuoteWithWrongStatus(): void
     {
         // Arrange
@@ -118,9 +106,6 @@ class QuoteRequestConverterTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testConvertQuoteRequestToLockedQuoteWithWrongValidUntilDate(): void
     {
         // Arrange
@@ -140,9 +125,6 @@ class QuoteRequestConverterTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testConvertQuoteRequestToQuoteWithDraftStatus(): void
     {
         // Arrange
@@ -155,9 +137,6 @@ class QuoteRequestConverterTest extends Unit
         $this->assertTrue($quoteResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testConvertQuoteRequestToQuoteWithWrongStatus(): void
     {
         // Arrange
@@ -267,12 +246,6 @@ class QuoteRequestConverterTest extends Unit
         return $quoteRequestConfigMock;
     }
 
-    /**
-     * @param string $status
-     * @param string|null $validUntil
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestTransfer
-     */
     protected function createQuoteRequestTransfer(
         string $status = SharedQuoteRequestConfig::STATUS_READY,
         ?string $validUntil = null

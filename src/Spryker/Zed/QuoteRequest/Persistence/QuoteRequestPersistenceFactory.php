@@ -22,33 +22,21 @@ use Spryker\Zed\QuoteRequest\QuoteRequestDependencyProvider;
  */
 class QuoteRequestPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequestQuery
-     */
     public function getQuoteRequestPropelQuery(): SpyQuoteRequestQuery
     {
         return SpyQuoteRequestQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequestVersionQuery
-     */
     public function getQuoteRequestVersionPropelQuery(): SpyQuoteRequestVersionQuery
     {
         return SpyQuoteRequestVersionQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Persistence\Propel\Mapper\QuoteRequestMapper
-     */
     public function createQuoteRequestMapper(): QuoteRequestMapper
     {
         return new QuoteRequestMapper();
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Persistence\Propel\Mapper\QuoteRequestVersionMapper
-     */
     public function createQuoteRequestVersionMapper(): QuoteRequestVersionMapper
     {
         return new QuoteRequestVersionMapper(
@@ -57,9 +45,6 @@ class QuoteRequestPersistenceFactory extends AbstractPersistenceFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\QuoteRequest\Dependency\Service\QuoteRequestToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): QuoteRequestToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(QuoteRequestDependencyProvider::SERVICE_UTIL_ENCODING);

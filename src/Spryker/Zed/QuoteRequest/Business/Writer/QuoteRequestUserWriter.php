@@ -114,11 +114,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
         $this->quoteRequestUserValidatorPlugins = $quoteRequestUserValidatorPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function createQuoteRequest(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestResponseTransfer
     {
         return $this->getTransactionHandler()->handleTransaction(function () use ($quoteRequestTransfer) {
@@ -126,11 +121,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function updateQuoteRequest(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestResponseTransfer
     {
         return $this->getTransactionHandler()->handleTransaction(function () use ($quoteRequestTransfer) {
@@ -138,11 +128,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestFilterTransfer $quoteRequestFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function reviseQuoteRequest(QuoteRequestFilterTransfer $quoteRequestFilterTransfer): QuoteRequestResponseTransfer
     {
         return $this->getTransactionHandler()->handleTransaction(function () use ($quoteRequestFilterTransfer) {
@@ -150,11 +135,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function executeCreateQuoteRequestTransaction(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestResponseTransfer
     {
         $quoteRequestTransfer->requireCompanyUser()
@@ -188,11 +168,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
         return $this->createSuccessfulResponse($quoteRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function executeUpdateQuoteRequestTransaction(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestResponseTransfer
     {
         $quoteRequestTransfer->requireQuoteRequestReference()
@@ -230,11 +205,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
         return $this->createSuccessfulResponse($quoteRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestFilterTransfer $quoteRequestFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function executeReviseQuoteRequestTransaction(QuoteRequestFilterTransfer $quoteRequestFilterTransfer): QuoteRequestResponseTransfer
     {
         $quoteRequestResponseTransfer = $this->quoteRequestReader->getQuoteRequest($quoteRequestFilterTransfer);
@@ -266,11 +236,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
         return $this->createSuccessfulResponse($quoteRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionTransfer
-     */
     protected function addQuoteRequestVersion(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestVersionTransfer
     {
         $quoteRequestTransfer->requireIdQuoteRequest()
@@ -291,11 +256,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
         return $this->quoteRequestEntityManager->createQuoteRequestVersion($quoteRequestVersionTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionTransfer
-     */
     protected function createQuoteRequestVersionTransfer(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestVersionTransfer
     {
         $quoteRequestTransfer->requireIdQuoteRequest()
@@ -313,11 +273,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
         return $this->quoteRequestEntityManager->createQuoteRequestVersion($quoteRequestVersionTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function validateQuoteRequestBeforeSend(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestResponseTransfer
     {
         if ($quoteRequestTransfer->getStatus() !== SharedQuoteRequestConfig::STATUS_IN_PROGRESS) {
@@ -336,11 +291,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
             ->setIsSuccessful(true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return bool
-     */
     protected function isQuoteRequestNonConcurrent(QuoteRequestTransfer $quoteRequestTransfer): bool
     {
         return $this->quoteRequestEntityManager->updateQuoteRequestStatus(
@@ -350,11 +300,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function executeQuoteRequestUserValidatorPlugins(
         QuoteRequestTransfer $quoteRequestTransfer
     ): QuoteRequestResponseTransfer {
@@ -377,11 +322,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
         return $this->createSuccessfulResponse($quoteRequestTransfer);
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function getErrorResponse(string $message): QuoteRequestResponseTransfer
     {
         $messageTransfer = (new MessageTransfer())
@@ -392,11 +332,6 @@ class QuoteRequestUserWriter implements QuoteRequestUserWriterInterface
             ->addMessage($messageTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function createSuccessfulResponse(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestResponseTransfer
     {
         return (new QuoteRequestResponseTransfer())

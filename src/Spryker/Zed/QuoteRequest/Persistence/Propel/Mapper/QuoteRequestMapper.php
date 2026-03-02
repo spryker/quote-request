@@ -17,11 +17,6 @@ use Propel\Runtime\Collection\Collection;
 
 class QuoteRequestMapper
 {
-    /**
-     * @param \Propel\Runtime\Collection\Collection $quoteRequestEntities
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestCollectionTransfer
-     */
     public function mapEntityCollectionToTransferCollection(
         Collection $quoteRequestEntities
     ): QuoteRequestCollectionTransfer {
@@ -38,12 +33,6 @@ class QuoteRequestMapper
         return $quoteRequestCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     * @param \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequest $quoteRequestEntity
-     *
-     * @return \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequest
-     */
     public function mapQuoteRequestTransferToQuoteRequestEntity(
         QuoteRequestTransfer $quoteRequestTransfer,
         SpyQuoteRequest $quoteRequestEntity
@@ -54,12 +43,6 @@ class QuoteRequestMapper
         return $quoteRequestEntity;
     }
 
-    /**
-     * @param \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequest $quoteRequestEntity
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestTransfer
-     */
     public function mapQuoteRequestEntityToQuoteRequestTransfer(
         SpyQuoteRequest $quoteRequestEntity,
         QuoteRequestTransfer $quoteRequestTransfer
@@ -71,11 +54,6 @@ class QuoteRequestMapper
         return $quoteRequestTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequest $quoteRequestEntity
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer
-     */
     protected function getCompanyUserTransfer(SpyQuoteRequest $quoteRequestEntity): CompanyUserTransfer
     {
         $customerTransfer = (new CustomerTransfer())

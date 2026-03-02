@@ -29,9 +29,6 @@ class SanitizeQuoteRequestTest extends Unit
      */
     protected QuoteRequestBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testSanitizeQuoteRequestSanitizeQuoteRequestInQuote(): void
     {
         // Arrange

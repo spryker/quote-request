@@ -47,12 +47,6 @@ class QuoteRequestConverter implements QuoteRequestConverterInterface
      */
     protected $quoteRequestStatus;
 
-    /**
-     * @param \Spryker\Client\QuoteRequest\Dependency\Client\QuoteRequestToPersistentCartClientInterface $persistentCartClient
-     * @param \Spryker\Client\QuoteRequest\Dependency\Client\QuoteRequestToQuoteClientInterface $quoteClient
-     * @param \Spryker\Client\QuoteRequest\Dependency\Client\QuoteRequestToCartClientInterface $cartClient
-     * @param \Spryker\Client\QuoteRequest\Status\QuoteRequestStatusInterface $quoteRequestStatus
-     */
     public function __construct(
         QuoteRequestToPersistentCartClientInterface $persistentCartClient,
         QuoteRequestToQuoteClientInterface $quoteClient,
@@ -65,11 +59,6 @@ class QuoteRequestConverter implements QuoteRequestConverterInterface
         $this->quoteRequestStatus = $quoteRequestStatus;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteResponseTransfer
-     */
     public function convertQuoteRequestToLockedQuote(QuoteRequestTransfer $quoteRequestTransfer): QuoteResponseTransfer
     {
         if (!$this->quoteRequestStatus->isQuoteRequestReady($quoteRequestTransfer)) {
@@ -91,11 +80,6 @@ class QuoteRequestConverter implements QuoteRequestConverterInterface
         return $this->persistentCartClient->persistQuote($quoteTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteResponseTransfer
-     */
     public function convertQuoteRequestToQuote(QuoteRequestTransfer $quoteRequestTransfer): QuoteResponseTransfer
     {
         if (!$this->quoteRequestStatus->isQuoteRequestEditable($quoteRequestTransfer)) {
@@ -116,11 +100,6 @@ class QuoteRequestConverter implements QuoteRequestConverterInterface
             ->setQuoteTransfer($quoteTransfer);
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\QuoteResponseTransfer
-     */
     protected function getErrorResponse(string $message): QuoteResponseTransfer
     {
         return (new QuoteResponseTransfer())

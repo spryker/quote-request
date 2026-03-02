@@ -24,9 +24,6 @@ class QuoteRequestToZedRequestClientBridge implements QuoteRequestToZedRequestCl
         $this->zedRequestClient = $zedRequestClient;
     }
 
-    /**
-     * @return void
-     */
     public function addFlashMessagesFromLastZedRequest(): void
     {
         $this->zedRequestClient->addFlashMessagesFromLastZedRequest();

@@ -51,9 +51,6 @@ class CreateQuoteRequestTest extends Unit
      */
     protected QuoteTransfer $quoteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -64,9 +61,6 @@ class CreateQuoteRequestTest extends Unit
         $this->quoteTransfer = $this->tester->createQuoteWithCustomer($customerTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testCreateQuoteRequestCreatesQuoteRequest(): void
     {
         // Arrange
@@ -89,9 +83,6 @@ class CreateQuoteRequestTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCreateQuoteRequestThrowsExceptionWithEmptyCompanyUser(): void
     {
         // Arrange
@@ -105,9 +96,6 @@ class CreateQuoteRequestTest extends Unit
         $this->tester->getFacade()->createQuoteRequest($quoteRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testCreateQuoteRequestThrowsExceptionWithEmptyIdCompanyUser(): void
     {
         // Arrange
@@ -122,9 +110,6 @@ class CreateQuoteRequestTest extends Unit
         $this->tester->getFacade()->createQuoteRequest($quoteRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testCreateQuoteRequestThrowsExceptionWithEmptyLatestVersion(): void
     {
         // Arrange
@@ -138,9 +123,6 @@ class CreateQuoteRequestTest extends Unit
         $this->tester->getFacade()->createQuoteRequest($quoteRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testCreateQuoteRequestThrowsExceptionWithEmptyQuoteItems(): void
     {
         // Arrange

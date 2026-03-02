@@ -24,10 +24,6 @@ class QuoteRequestReferenceGenerator implements QuoteRequestReferenceGeneratorIn
      */
     protected $quoteRequestRepository;
 
-    /**
-     * @param \Spryker\Zed\QuoteRequest\QuoteRequestConfig $quoteRequestConfig
-     * @param \Spryker\Zed\QuoteRequest\Persistence\QuoteRequestRepositoryInterface $quoteRequestRepository
-     */
     public function __construct(
         QuoteRequestConfig $quoteRequestConfig,
         QuoteRequestRepositoryInterface $quoteRequestRepository
@@ -36,11 +32,6 @@ class QuoteRequestReferenceGenerator implements QuoteRequestReferenceGeneratorIn
         $this->quoteRequestRepository = $quoteRequestRepository;
     }
 
-    /**
-     * @param string $customerReference
-     *
-     * @return string
-     */
     public function generateQuoteRequestReference(string $customerReference): string
     {
         $customerQuoteRequestCounter = $this->quoteRequestRepository->countCustomerQuoteRequests($customerReference);
@@ -52,12 +43,6 @@ class QuoteRequestReferenceGenerator implements QuoteRequestReferenceGeneratorIn
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     *
-     * @return string
-     */
     public function generateQuoteRequestVersionReference(
         QuoteRequestTransfer $quoteRequestTransfer,
         QuoteRequestVersionTransfer $quoteRequestVersionTransfer

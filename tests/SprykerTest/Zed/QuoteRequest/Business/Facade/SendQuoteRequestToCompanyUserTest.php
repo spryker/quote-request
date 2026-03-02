@@ -43,9 +43,6 @@ class SendQuoteRequestToCompanyUserTest extends Unit
      */
     protected QuoteTransfer $quoteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -56,9 +53,6 @@ class SendQuoteRequestToCompanyUserTest extends Unit
         $this->quoteTransfer = $this->tester->createQuoteWithCustomer($customerTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testSendQuoteRequestToCompanyUserWhenQuoteRequestValidUntilNotSet(): void
     {
         // Arrange
@@ -81,9 +75,6 @@ class SendQuoteRequestToCompanyUserTest extends Unit
         $this->assertSame(SharedQuoteRequestConfig::STATUS_READY, $storedQuoteRequestTransfer->getStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testSendQuoteRequestToCompanyUserWhenQuoteRequestValidUntilCorrect(): void
     {
         // Arrange
@@ -106,9 +97,6 @@ class SendQuoteRequestToCompanyUserTest extends Unit
         $this->assertSame(SharedQuoteRequestConfig::STATUS_READY, $storedQuoteRequestTransfer->getStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testSendQuoteRequestToCompanyUserThrowsErrorMessageQuoteRequestNotFound(): void
     {
         // Arrange
@@ -128,9 +116,6 @@ class SendQuoteRequestToCompanyUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testSendQuoteRequestToCompanyUserThrowsErrorMessageWhenQuoteRequestStatusNotInProgress(): void
     {
         // Arrange
@@ -149,9 +134,6 @@ class SendQuoteRequestToCompanyUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testSendQuoteRequestToCompanyUserThrowsErrorMessageWhenEmptyQuoteItems(): void
     {
         // Arrange

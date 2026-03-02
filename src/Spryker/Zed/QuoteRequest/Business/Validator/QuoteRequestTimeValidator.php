@@ -49,20 +49,11 @@ class QuoteRequestTimeValidator implements QuoteRequestTimeValidatorInterface
      */
     protected $quoteRequestReader;
 
-    /**
-     * @param \Spryker\Zed\QuoteRequest\Business\Reader\QuoteRequestReaderInterface $quoteRequestReader
-     */
     public function __construct(QuoteRequestReaderInterface $quoteRequestReader)
     {
         $this->quoteRequestReader = $quoteRequestReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\CheckoutResponseTransfer $checkoutResponseTransfer
-     *
-     * @return bool
-     */
     public function checkValidUntil(QuoteTransfer $quoteTransfer, CheckoutResponseTransfer $checkoutResponseTransfer): bool
     {
         if (!$quoteTransfer->getQuoteRequestVersionReference()) {
@@ -88,11 +79,6 @@ class QuoteRequestTimeValidator implements QuoteRequestTimeValidatorInterface
         return $this->isQuoteRequestValid($quoteRequestTransfer, $quoteRequestVersionTransfer, $checkoutResponseTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionTransfer|null
-     */
     protected function findQuoteRequestVersion(QuoteTransfer $quoteTransfer): ?QuoteRequestVersionTransfer
     {
         $quoteTransfer->requireQuoteRequestVersionReference();
@@ -108,11 +94,6 @@ class QuoteRequestTimeValidator implements QuoteRequestTimeValidatorInterface
         return array_shift($quoteRequestVersionTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestTransfer|null
-     */
     protected function findQuoteRequest(QuoteRequestVersionTransfer $quoteRequestVersionTransfer): ?QuoteRequestTransfer
     {
         $quoteRequestFilterTransfer = (new QuoteRequestFilterTransfer())
@@ -126,13 +107,6 @@ class QuoteRequestTimeValidator implements QuoteRequestTimeValidatorInterface
         return array_shift($quoteRequestTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     * @param \Generated\Shared\Transfer\CheckoutResponseTransfer $checkoutResponseTransfer
-     *
-     * @return bool
-     */
     protected function isQuoteRequestValid(
         QuoteRequestTransfer $quoteRequestTransfer,
         QuoteRequestVersionTransfer $quoteRequestVersionTransfer,
@@ -159,12 +133,6 @@ class QuoteRequestTimeValidator implements QuoteRequestTimeValidatorInterface
         return true;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CheckoutResponseTransfer $checkoutResponseTransfer
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\CheckoutResponseTransfer
-     */
     protected function addCheckoutError(CheckoutResponseTransfer $checkoutResponseTransfer, string $message): CheckoutResponseTransfer
     {
         $checkoutResponseTransfer

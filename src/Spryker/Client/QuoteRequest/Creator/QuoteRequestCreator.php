@@ -30,10 +30,6 @@ class QuoteRequestCreator implements QuoteRequestCreatorInterface
      */
     protected $quoteValidator;
 
-    /**
-     * @param \Spryker\Client\QuoteRequest\Zed\QuoteRequestStubInterface $quoteRequestStub
-     * @param \Spryker\Client\QuoteRequest\Validator\QuoteValidatorInterface $quoteValidator
-     */
     public function __construct(
         QuoteRequestStubInterface $quoteRequestStub,
         QuoteValidatorInterface $quoteValidator
@@ -42,11 +38,6 @@ class QuoteRequestCreator implements QuoteRequestCreatorInterface
         $this->quoteValidator = $quoteValidator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function createQuoteRequest(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestResponseTransfer
     {
         $quoteRequestTransfer->requireLatestVersion();

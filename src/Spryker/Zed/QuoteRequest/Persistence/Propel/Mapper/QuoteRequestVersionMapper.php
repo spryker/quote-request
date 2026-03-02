@@ -27,10 +27,6 @@ class QuoteRequestVersionMapper
      */
     protected $encodingService;
 
-    /**
-     * @param \Spryker\Zed\QuoteRequest\QuoteRequestConfig $quoteRequestConfig
-     * @param \Spryker\Zed\QuoteRequest\Dependency\Service\QuoteRequestToUtilEncodingServiceInterface $encodingService
-     */
     public function __construct(
         QuoteRequestConfig $quoteRequestConfig,
         QuoteRequestToUtilEncodingServiceInterface $encodingService
@@ -39,11 +35,6 @@ class QuoteRequestVersionMapper
         $this->encodingService = $encodingService;
     }
 
-    /**
-     * @param \Propel\Runtime\Collection\Collection $quoteRequestEntities
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionCollectionTransfer
-     */
     public function mapEntityCollectionToTransferCollection(
         Collection $quoteRequestEntities
     ): QuoteRequestVersionCollectionTransfer {
@@ -60,12 +51,6 @@ class QuoteRequestVersionMapper
         return $quoteRequestVersionCollectionTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequestVersion $quoteRequestVersionEntity
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionTransfer
-     */
     protected function mapQuoteRequestVersionEntityToQuoteRequestVersionTransfer(
         SpyQuoteRequestVersion $quoteRequestVersionEntity,
         QuoteRequestVersionTransfer $quoteRequestVersionTransfer
@@ -80,12 +65,6 @@ class QuoteRequestVersionMapper
         return $quoteRequestVersionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     * @param \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequestVersion $quoteRequestVersionEntity
-     *
-     * @return \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequestVersion
-     */
     public function mapQuoteRequestVersionTransferToQuoteRequestVersionEntity(
         QuoteRequestVersionTransfer $quoteRequestVersionTransfer,
         SpyQuoteRequestVersion $quoteRequestVersionEntity
@@ -105,62 +84,32 @@ class QuoteRequestVersionMapper
         return $quoteRequestVersionEntity;
     }
 
-    /**
-     * @param string $encodedQuoteData
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function decodeQuote(string $encodedQuoteData): QuoteTransfer
     {
         return (new QuoteTransfer())
             ->fromArray($this->decodeQuoteData($encodedQuoteData), true);
     }
 
-    /**
-     * @param string $data
-     *
-     * @return array
-     */
     protected function decodeQuoteData(string $data): array
     {
         return $this->encodingService->decodeJson($data, true);
     }
 
-    /**
-     * @param \Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequestVersion $quoteRequestVersionEntity
-     *
-     * @return array
-     */
     protected function decodeMetadata(SpyQuoteRequestVersion $quoteRequestVersionEntity): array
     {
         return $this->encodingService->decodeJson($quoteRequestVersionEntity->getMetadata(), true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     *
-     * @return string
-     */
     protected function encodeMetadata(QuoteRequestVersionTransfer $quoteRequestVersionTransfer): string
     {
         return $this->encodingService->encodeJson($quoteRequestVersionTransfer->getMetadata(), JSON_OBJECT_AS_ARRAY);
     }
 
-    /**
-     * @param array $quoteData
-     *
-     * @return string
-     */
     protected function encodeQuoteData(array $quoteData): string
     {
         return $this->encodingService->encodeJson($quoteData, JSON_OBJECT_AS_ARRAY);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return array
-     */
     protected function filterDisallowedQuoteData(QuoteTransfer $quoteTransfer): array
     {
         $quoteData = $quoteTransfer->modifiedToArray(true, true);

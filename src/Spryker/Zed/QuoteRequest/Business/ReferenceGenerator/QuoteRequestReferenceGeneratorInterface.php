@@ -12,19 +12,8 @@ use Generated\Shared\Transfer\QuoteRequestVersionTransfer;
 
 interface QuoteRequestReferenceGeneratorInterface
 {
-    /**
-     * @param string $customerReference
-     *
-     * @return string
-     */
     public function generateQuoteRequestReference(string $customerReference): string;
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     *
-     * @return string
-     */
     public function generateQuoteRequestVersionReference(
         QuoteRequestTransfer $quoteRequestTransfer,
         QuoteRequestVersionTransfer $quoteRequestVersionTransfer

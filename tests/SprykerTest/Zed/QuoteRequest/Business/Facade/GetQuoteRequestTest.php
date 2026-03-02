@@ -30,9 +30,6 @@ class GetQuoteRequestTest extends Unit
      */
     protected QuoteRequestBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testFindQuoteRequestRetrievesQuoteRequestByReference(): void
     {
         // Arrange
@@ -54,9 +51,6 @@ class GetQuoteRequestTest extends Unit
         $this->assertSame($quoteRequestTransfer->getIdQuoteRequest(), $storedQuoteRequestTransfer->getIdQuoteRequest());
     }
 
-    /**
-     * @return void
-     */
     public function testFindQuoteRequestRetrievesEmptyResultByFakeReference(): void
     {
         // Arrange
@@ -70,9 +64,6 @@ class GetQuoteRequestTest extends Unit
         $this->assertFalse($quoteRequestResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testFindQuoteRequestThrowsExceptionWithEmptyQuoteRequestReference(): void
     {
         // Arrange

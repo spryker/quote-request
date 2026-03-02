@@ -42,9 +42,6 @@ class CloseQuoteRequestTest extends Unit
      */
     protected QuoteTransfer $quoteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -55,9 +52,6 @@ class CloseQuoteRequestTest extends Unit
         $this->quoteTransfer = $this->tester->createQuoteWithCustomer($customerTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testCloseQuoteRequestChangesQuoteRequestStatusToClosed(): void
     {
         // Arrange
@@ -81,9 +75,6 @@ class CloseQuoteRequestTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCloseQuoteRequestSkipQuoteRequestWhenQuoteRequestNotFound(): void
     {
         // Arrange

@@ -42,10 +42,6 @@ class QuoteRequestSender implements QuoteRequestSenderInterface
      */
     protected $quoteRequestReader;
 
-    /**
-     * @param \Spryker\Zed\QuoteRequest\Persistence\QuoteRequestEntityManagerInterface $quoteRequestEntityManager
-     * @param \Spryker\Zed\QuoteRequest\Business\Reader\QuoteRequestReaderInterface $quoteRequestReader
-     */
     public function __construct(
         QuoteRequestEntityManagerInterface $quoteRequestEntityManager,
         QuoteRequestReaderInterface $quoteRequestReader
@@ -54,11 +50,6 @@ class QuoteRequestSender implements QuoteRequestSenderInterface
         $this->quoteRequestReader = $quoteRequestReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestFilterTransfer $quoteRequestFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function sendQuoteRequestToUser(QuoteRequestFilterTransfer $quoteRequestFilterTransfer): QuoteRequestResponseTransfer
     {
         $quoteRequestFilterTransfer->requireIdCompanyUser();
@@ -85,11 +76,6 @@ class QuoteRequestSender implements QuoteRequestSenderInterface
         return $quoteRequestResponseTransfer->setQuoteRequest($quoteRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function validateQuoteRequestBeforeSend(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestResponseTransfer
     {
         if ($quoteRequestTransfer->getStatus() !== SharedQuoteRequestConfig::STATUS_DRAFT) {
@@ -104,11 +90,6 @@ class QuoteRequestSender implements QuoteRequestSenderInterface
             ->setIsSuccessful(true);
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function getErrorResponse(string $message): QuoteRequestResponseTransfer
     {
         $messageTransfer = (new MessageTransfer())
@@ -119,11 +100,6 @@ class QuoteRequestSender implements QuoteRequestSenderInterface
             ->addMessage($messageTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     *
-     * @return bool
-     */
     protected function isQuoteRequestNonConcurrent(QuoteRequestTransfer $quoteRequestTransfer): bool
     {
         return $this->quoteRequestEntityManager->updateQuoteRequestStatus(

@@ -35,11 +35,6 @@ class QuoteRequestToCompanyUserFacadeBridge implements QuoteRequestToCompanyUser
         return $this->companyUserFacade->getCustomerReferencesByCompanyUserIds($companyUserIds);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserCriteriaFilterTransfer $companyUserCriteriaFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserCollectionTransfer
-     */
     public function getCompanyUserCollection(CompanyUserCriteriaFilterTransfer $companyUserCriteriaFilterTransfer): CompanyUserCollectionTransfer
     {
         return $this->companyUserFacade->getCompanyUserCollection($companyUserCriteriaFilterTransfer);

@@ -24,11 +24,6 @@ class QuoteRequestToCartClientBridge implements QuoteRequestToCartClientInterfac
         $this->cartClient = $cartClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function lockQuote(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         return $this->cartClient->lockQuote($quoteTransfer);

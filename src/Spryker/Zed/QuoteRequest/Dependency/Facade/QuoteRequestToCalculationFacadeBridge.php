@@ -24,11 +24,6 @@ class QuoteRequestToCalculationFacadeBridge implements QuoteRequestToCalculation
         $this->calculationFacade = $calculationFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function recalculateQuote(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         return $this->calculationFacade->recalculateQuote($quoteTransfer);

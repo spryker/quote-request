@@ -19,19 +19,11 @@ class QuoteValidator implements QuoteValidatorInterface
      */
     protected $quoteRequestQuoteCheckPlugins;
 
-    /**
-     * @param array $quoteRequestQuoteCheckPlugins
-     */
     public function __construct(array $quoteRequestQuoteCheckPlugins)
     {
         $this->quoteRequestQuoteCheckPlugins = $quoteRequestQuoteCheckPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     public function isQuoteApplicableForQuoteRequest(QuoteTransfer $quoteTransfer): bool
     {
         if (!$quoteTransfer->getCustomer() || !$quoteTransfer->getCustomer()->getCompanyUserTransfer()) {
@@ -71,11 +63,6 @@ class QuoteValidator implements QuoteValidatorInterface
         return false;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     protected function executeQuoteRequestQuoteCheckPlugins(QuoteTransfer $quoteTransfer): bool
     {
         foreach ($this->quoteRequestQuoteCheckPlugins as $quoteRequestQuoteCheckPlugin) {

@@ -32,9 +32,6 @@ class CreateQuoteRequestForCompanyUserTest extends Unit
      */
     protected QuoteRequestBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testCreateUserQuoteRequestCreatesUserQuoteRequest(): void
     {
         // Arrange
@@ -57,9 +54,6 @@ class CreateQuoteRequestForCompanyUserTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCreateUserQuoteRequestThrowsExceptionWithEmptyCompanyUser(): void
     {
         // Arrange
@@ -72,9 +66,6 @@ class CreateQuoteRequestForCompanyUserTest extends Unit
         $this->tester->getFacade()->createQuoteRequestForCompanyUser($quoteRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testCreateUserQuoteRequestThrowsExceptionWithEmptyIdCompanyUser(): void
     {
         // Arrange

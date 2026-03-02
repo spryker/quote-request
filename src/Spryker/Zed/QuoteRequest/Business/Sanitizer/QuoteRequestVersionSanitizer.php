@@ -31,10 +31,6 @@ class QuoteRequestVersionSanitizer implements QuoteRequestVersionSanitizerInterf
      */
     protected const SHIPMENT_EXPENSE_TYPE = 'SHIPMENT_EXPENSE_TYPE';
 
-    /**
-     * @param \Spryker\Zed\QuoteRequest\Dependency\Facade\QuoteRequestToCartFacadeInterface $cartFacade
-     * @param \Spryker\Zed\QuoteRequest\Dependency\Facade\QuoteRequestToCalculationFacadeInterface $calculationFacade
-     */
     public function __construct(
         QuoteRequestToCartFacadeInterface $cartFacade,
         QuoteRequestToCalculationFacadeInterface $calculationFacade
@@ -43,11 +39,6 @@ class QuoteRequestVersionSanitizer implements QuoteRequestVersionSanitizerInterf
         $this->calculationFacade = $calculationFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionTransfer
-     */
     public function cleanUpQuoteRequestVersionQuote(QuoteRequestVersionTransfer $quoteRequestVersionTransfer): QuoteRequestVersionTransfer
     {
         $quoteTransfer = $this->clearSourcePrices($quoteRequestVersionTransfer->getQuote());
@@ -57,11 +48,6 @@ class QuoteRequestVersionSanitizer implements QuoteRequestVersionSanitizerInterf
         return $quoteRequestVersionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionTransfer
-     */
     public function reloadQuoteRequestVersionItems(QuoteRequestVersionTransfer $quoteRequestVersionTransfer): QuoteRequestVersionTransfer
     {
         if ($quoteRequestVersionTransfer->getQuote()->getItems()->count()) {
@@ -71,11 +57,6 @@ class QuoteRequestVersionSanitizer implements QuoteRequestVersionSanitizerInterf
         return $quoteRequestVersionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestVersionTransfer $quoteRequestVersionTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestVersionTransfer
-     */
     public function recalculateQuoteRequestVersionQuote(QuoteRequestVersionTransfer $quoteRequestVersionTransfer): QuoteRequestVersionTransfer
     {
         $quoteRequestVersionTransfer->requireQuote()
@@ -88,11 +69,6 @@ class QuoteRequestVersionSanitizer implements QuoteRequestVersionSanitizerInterf
         return $quoteRequestVersionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function sanitizeQuoteRequest(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         $quoteTransfer
@@ -102,11 +78,6 @@ class QuoteRequestVersionSanitizer implements QuoteRequestVersionSanitizerInterf
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function clearSourcePrices(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         $quoteTransfer = $this->clearItemSourcePrices($quoteTransfer);
@@ -117,11 +88,6 @@ class QuoteRequestVersionSanitizer implements QuoteRequestVersionSanitizerInterf
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function clearShipmentExpensesSourcePrices(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         foreach ($quoteTransfer->getExpenses() as $expenseTransfer) {
@@ -139,11 +105,6 @@ class QuoteRequestVersionSanitizer implements QuoteRequestVersionSanitizerInterf
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function clearItemSourcePrices(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         foreach ($quoteTransfer->getItems() as $itemTransfer) {
@@ -154,11 +115,6 @@ class QuoteRequestVersionSanitizer implements QuoteRequestVersionSanitizerInterf
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function clearItemShipmentMethodSourcePrices(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         foreach ($quoteTransfer->getItems() as $itemTransfer) {
