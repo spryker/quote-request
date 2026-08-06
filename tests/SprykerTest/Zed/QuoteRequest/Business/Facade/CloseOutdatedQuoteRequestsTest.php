@@ -29,6 +29,8 @@ use SprykerTest\Zed\QuoteRequest\QuoteRequestBusinessTester;
  */
 class CloseOutdatedQuoteRequestsTest extends Unit
 {
+    protected const string VALID_UNTIL_FORMAT = 'Y-m-d H:i:s';
+
     /**
      * @var \SprykerTest\Zed\QuoteRequest\QuoteRequestBusinessTester
      */
@@ -54,22 +56,20 @@ class CloseOutdatedQuoteRequestsTest extends Unit
         $this->quoteTransfer = $this->tester->createQuoteWithCustomer($customerTransfer);
     }
 
-    /**
-     * @skip
-     *
-     * @return void
-     */
-    public function testCloseOutdatedQuoteRequestsUpdateReadyQuoteRequestStatusToClosed(): void
+    public function testGivenReadyQuoteRequestWithPastValidUntilWhenCloseOutdatedQuoteRequestsThenStatusIsSetToClosed(): void
     {
         // Arrange
         $quoteRequestTransfer = $this->tester->haveQuoteRequestInReadyStatus(
             $this->companyUserTransfer,
             $this->quoteTransfer,
-            (new DateTime('+2 second'))->format('Y-m-d H:i:s'),
+            (new DateTime('+1 hour'))->format(static::VALID_UNTIL_FORMAT),
+        );
+        $this->tester->updateQuoteRequestValidUntil(
+            $quoteRequestTransfer,
+            (new DateTime('-1 hour'))->format(static::VALID_UNTIL_FORMAT),
         );
 
         // Act
-        sleep(3);
         $this->tester->getFacade()->closeOutdatedQuoteRequests();
         $storedQuoteRequestTransfer = $this->getQuoteRequestByReference($quoteRequestTransfer->getQuoteRequestReference());
 
@@ -77,17 +77,16 @@ class CloseOutdatedQuoteRequestsTest extends Unit
         $this->assertSame(SharedQuoteRequestConfig::STATUS_CLOSED, $storedQuoteRequestTransfer->getStatus());
     }
 
-    public function testCloseOutdatedQuoteRequestsNotUpdatesQuoteRequestStatusToClosedWhenQuoteRequestNotReady(): void
+    public function testGivenInProgressQuoteRequestWithPastValidUntilWhenCloseOutdatedQuoteRequestsThenStatusRemainsInProgress(): void
     {
         // Arrange
         $quoteRequestTransfer = $this->tester->haveQuoteRequestInInProgressStatus(
             $this->companyUserTransfer,
             $this->quoteTransfer,
-            (new DateTime('+2 second'))->format('Y-m-d H:i:s'),
+            (new DateTime('-1 hour'))->format(static::VALID_UNTIL_FORMAT),
         );
 
         // Act
-        sleep(3);
         $this->tester->getFacade()->closeOutdatedQuoteRequests();
         $storedQuoteRequestTransfer = $this->getQuoteRequestByReference($quoteRequestTransfer->getQuoteRequestReference());
 
@@ -95,7 +94,7 @@ class CloseOutdatedQuoteRequestsTest extends Unit
         $this->assertSame($storedQuoteRequestTransfer->getStatus(), SharedQuoteRequestConfig::STATUS_IN_PROGRESS);
     }
 
-    public function testCloseOutdatedQuoteRequestsNotUpdatesQuoteRequestStatusToClosedWhenValidUntilNotSet(): void
+    public function testGivenReadyQuoteRequestWithoutValidUntilWhenCloseOutdatedQuoteRequestsThenStatusRemainsReady(): void
     {
         // Arrange
         $quoteRequestTransfer = $this->tester->haveQuoteRequestInReadyStatus($this->companyUserTransfer, $this->quoteTransfer);
@@ -108,13 +107,13 @@ class CloseOutdatedQuoteRequestsTest extends Unit
         $this->assertSame($storedQuoteRequestTransfer->getStatus(), SharedQuoteRequestConfig::STATUS_READY);
     }
 
-    public function testCloseOutdatedQuoteRequestsNotUpdatesQuoteRequestStatusToClosedWhenValidUntilGreaterCurrentTime(): void
+    public function testGivenReadyQuoteRequestWithFutureValidUntilWhenCloseOutdatedQuoteRequestsThenStatusRemainsReady(): void
     {
         // Arrange
         $quoteRequestTransfer = $this->tester->haveQuoteRequestInReadyStatus(
             $this->companyUserTransfer,
             $this->quoteTransfer,
-            (new DateTime('+1 hour'))->format('Y-m-d H:i:s'),
+            (new DateTime('+1 hour'))->format(static::VALID_UNTIL_FORMAT),
         );
 
         // Act

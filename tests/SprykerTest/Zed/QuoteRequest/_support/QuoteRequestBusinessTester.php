@@ -23,6 +23,7 @@ use Generated\Shared\Transfer\QuoteRequestTransfer;
 use Generated\Shared\Transfer\QuoteRequestVersionTransfer;
 use Generated\Shared\Transfer\QuoteTransfer;
 use Generated\Shared\Transfer\ShipmentTransfer;
+use Orm\Zed\QuoteRequest\Persistence\SpyQuoteRequestQuery;
 
 /**
  * @method void wantToTest($text)
@@ -42,6 +43,8 @@ use Generated\Shared\Transfer\ShipmentTransfer;
 class QuoteRequestBusinessTester extends Actor
 {
     use _generated\QuoteRequestBusinessTesterActions;
+
+    protected const string COLUMN_VALID_UNTIL = 'ValidUntil';
 
     /**
      * @var string
@@ -238,6 +241,14 @@ class QuoteRequestBusinessTester extends Actor
         });
 
         return $quoteRequest;
+    }
+
+    public function updateQuoteRequestValidUntil(QuoteRequestTransfer $quoteRequestTransfer, string $validUntil): void
+    {
+        // Written straight to persistence: every facade route into READY rejects a past valid-until.
+        SpyQuoteRequestQuery::create()
+            ->filterByQuoteRequestReference($quoteRequestTransfer->getQuoteRequestReference())
+            ->update([static::COLUMN_VALID_UNTIL => $validUntil]);
     }
 
     public function createFilterTransfer(QuoteRequestTransfer $quoteRequestTransfer): QuoteRequestFilterTransfer
