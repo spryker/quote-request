@@ -175,8 +175,21 @@ class QuoteRequestReader implements QuoteRequestReaderInterface
 
         foreach ($quoteRequestCollectionTransfer->getQuoteRequests() as $quoteRequestTransfer) {
             $companyUserTransfer = $companyUserTransfers[$quoteRequestTransfer->getCompanyUser()->getIdCompanyUser()] ?? null;
+
+            if ($companyUserTransfer === null) {
+                continue;
+            }
+
             $quoteRequestTransfer->getCompanyUser()
                 ->setCompanyBusinessUnit($companyUserTransfer->getCompanyBusinessUnit());
+
+            // The collection read hydrates the company user itself, so the customer behind it is
+            // already loaded here. Carrying it over is what lets a collection response answer the
+            // same customer fields the item read does. Only ever added, never cleared: a caller
+            // that already has a customer on the quote request keeps it.
+            if ($companyUserTransfer->getCustomer() !== null) {
+                $quoteRequestTransfer->getCompanyUser()->setCustomer($companyUserTransfer->getCustomer());
+            }
         }
 
         return $quoteRequestCollectionTransfer;
